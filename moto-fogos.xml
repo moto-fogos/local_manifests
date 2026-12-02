@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote fetch="https://github.com/Motorola-Sedona61/"
+          name="sedona61"
+          revision="lineage-24.0" />
+  <remote fetch="https://github.com/moto-fogos"
+          name="moto-fogos"
+          revision="lineage-24.0" />
+
+  <!-- Device -->
+  <remove-project path="device/motorola/fogos" optional="true" />
+  <project path="device/motorola/fogos" name="android_device_motorola_fogos" remote="moto-fogos" />
+  <remove-project path="device/motorola/fogos-kernel" optional="true" />
+  <project path="device/motorola/fogos-kernel" name="android_device_motorola_fogos-kernel" remote="moto-fogos" />
+
+  <!-- Hardware -->
+  <remove-project path="hardware/motorola" optional="true" />
+  <project path="hardware/motorola" name="LineageOS/android_hardware_motorola" remote="github" revision="50e65e5fd3ede70dd6417a9dbfe0ce5d798c626e" />
+  <remove-project path="hardware/samsung_slsi/nfc" optional="true" />
+  <project path="hardware/samsung_slsi/nfc" name="LineageOS/android_hardware_samsung_slsi_nfc" remote="github" revision="88490b4408246e6c10ef1a6942844796f66dee5e" />
+
+  <!-- Hardware Qualcomm CAF (branch 6.1) -->
+  <remove-project path="hardware/qcom-caf/bootctrl" optional="true" />
+  <project path="hardware/qcom-caf/bootctrl" name="android_hardware_qcom_bootctrl" remote="sedona61" revision="lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/common" optional="true" />
+  <project path="hardware/qcom-caf/common" name="android_hardware_qcom_common" remote="sedona61" revision="lineage-24.0-6.1">
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6375-6.1/Android.bp" />
+  </project>
+  <remove-project path="hardware/qcom-caf/fogos-legacy-audio" optional="true" />
+  <project path="hardware/qcom-caf/fogos-legacy-audio" name="android_hardware_qcom_audio" remote="sedona61" revision="lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/display" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/display" name="android_hardware_qcom_display" remote="sedona61" revision="lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/thermal" optional="true" />
+  <project path="hardware/qcom-caf/thermal" name="android_hardware_qcom_thermal" remote="sedona61" revision="lineage-24.0-6.1" />
+
+  <!-- Audio (sm6375-6.1) -->
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/primary-hal" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/audio/primary-hal" name="android_hardware_qcom_audio_ar" remote="sedona61" revision="lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/pal" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/audio/pal" name="android_vendor_qcom_opensource_arpal_lx" remote="sedona61" revision="lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/agm" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/audio/agm" name="android_vendor_qcom_opensource_agm" remote="sedona61" revision="lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/graphservices" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/audio/graphservices" name="android_vendor_qcom_opensource_audioreach_graphservices" remote="sedona61" revision="lineage-24.0-6.1" />
+
+  <!-- Data IPA -->
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr" name="android_vendor_qcom_opensource_data_ipa_cfg_mgr" remote="sedona61" revision="lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/dataipa" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/dataipa" name="android_vendor_qcom_opensource_dataipa" remote="sedona61" revision="lineage-24.0-6.1" />
+
+  <!-- Vendor Qualcomm -->
+  <remove-project path="vendor/qcom/opensource/healthd-ext" optional="true" />
+  <project path="vendor/qcom/opensource/healthd-ext" name="android_vendor_qcom_opensource_healthd-ext" remote="sedona61" revision="lineage-24.0-6.1" />
+
+  <!-- Vendor Motorola -->
+  <remove-project path="vendor/motorola/fogos" optional="true" />
+  <project path="vendor/motorola/fogos" name="proprietary_vendor_motorola_fogos" remote="moto-fogos" />
+</manifest>
